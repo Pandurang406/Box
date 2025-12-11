@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click the Moving Box Game</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            margin-top: 40px;
+            height: 100vh;
+            width: 100vw;
+            position: relative; 
+        }
+        #box {
+            width: 80px;
+            height: 80px;
+            background: rgb(226, 98, 6);
+            cursor: pointer;
+            border-radius: 50%;
+            position: absolute; 
+            transition: all 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <h2>Click the moving box</h2>
+    <p>Score: <span id="score">0</span></p>
+    <div id="box"></div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        $(function() {
+            let score = 0;
+
+            function moveBox() {
+                let maxX = $(window).width() - 100;
+                let maxY = $(window).height() - 150; 
+
+                let x = Math.random() * maxX;
+                let y = Math.random() * maxY;
+
+                $("#box").css({
+                    left: x + "px",
+                    top: y + "px"
+                });
+            }
+            setInterval(moveBox, 1000);
+            $("#box").click(function() {
+                score++;
+                $("#score").text(score);
+                moveBox(); 
+            });
+            moveBox();
+        });
+    </script>
+</body>
+</html>
